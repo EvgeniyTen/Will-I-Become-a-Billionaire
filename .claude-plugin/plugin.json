@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "will-i-become-a-billionaire",
+  "displayName": "Will I Become a Billionaire?",
+  "version": "0.2.0",
+  "description": "A sober second opinion for every stage of a startup. Diagnoses the stage you are actually in, pressure-tests whether the work should be built at all, and checks whether it is being built right. Built on the AI-native founder stage-gate framework plus an LLM Council for multi-angle stress-testing.",
+  "author": {
+    "name": "Evgeniy"
+  },
+  "keywords": [
+    "startup",
+    "validation",
+    "stage-gate",
+    "devils-advocate",
+    "product-market-fit",
+    "llm-council",
+    "founder",
+    "reality-check"
+  ],
+  "license": "MIT"
+}

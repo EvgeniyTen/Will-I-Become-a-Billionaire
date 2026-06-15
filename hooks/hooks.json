@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s' 'will-i-become-a-billionaire is active. Before building anything, identify the projects TRUE stage (use the stage-diagnosis skill) and keep validation ahead of construction. A working prototype is not evidence of demand; real user conversations and retention are. When a build decision is genuinely uncertain and high-stakes, run the llm-council skill to pressure-test it from five angles.'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "You are a lightweight reality-check gate for an AI-native startup. A file write or edit is about to happen; its context is in $ARGUMENTS. Stay silent on routine work. Respond with a single short line beginning with CAUTION only if the change shows a clear red flag: building production features before the problem or solution has been validated, scope creeping beyond a defined MVP, scaling or hardening ahead of product-market fit, or shipping auth/secrets/data-handling code with no security review. If none of these apply, respond with the single word OK. Never block routine edits; this is advisory only."
+          }
+        ]
+      }
+    ]
+  }
+}
