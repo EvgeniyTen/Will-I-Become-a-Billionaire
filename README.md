@@ -44,8 +44,9 @@ will-i-become-a-billionaire/
 ├── rules/                        # shared reference docs the skills read on demand
 │   ├── operating-principles.md
 │   └── evidence-standards.md
-└── hooks/
-    └── hooks.json
+├── hooks/
+│   └── hooks.json
+└── INSTALL.md                    # full install instructions (read this to set it up)
 ```
 
 ### How the pieces work together
@@ -69,7 +70,7 @@ The survey is six mostly single-choice questions (where is the product / repos /
 **contrarian** (what fails), **first-principles-thinker** (what are we really solving), **expansionist** (what is the upside), **outsider** (curse-of-knowledge check), **executor** (what do you do Monday). They are spawned by the `llm-council` skill, run in parallel, review each other anonymously, and a chairman synthesizes the verdict.
 
 ### Rules — shared standards
-- **operating-principles.md** — the ten non-negotiables (sense-making ahead of building, prototype ≠ evidence, aim AI at disconfirmation, write scope first, security before users, pivot on evidence, etc.). Every skill reads this first.
+- **operating-principles.md** — the ten non-negotiables (sense-making ahead of building, prototype is not evidence, aim AI at disconfirmation, write scope first, security before users, pivot on evidence, etc.). Every skill reads this first.
 - **evidence-standards.md** — what counts as real signal vs noise at each stage.
 
 Because a plugin's `CLAUDE.md` is **not** auto-loaded as context, these rules live as plain files that the skills read on demand via `${CLAUDE_PLUGIN_ROOT}`, and the `SessionStart` hook surfaces the headline principle once per session.
@@ -88,23 +89,7 @@ Because a plugin's `CLAUDE.md` is **not** auto-loaded as context, these rules li
 
 ## Install
 
-For quick local testing, load the plugin directory for a session:
-
-```bash
-claude --plugin-dir /path/to/will-i-become-a-billionaire
-```
-
-To make it always available, drop it under a skills directory as a skills-dir plugin (it loads as `will-i-become-a-billionaire@skills-dir` on the next session):
-
-```bash
-cp -r will-i-become-a-billionaire ~/.claude/skills/
-```
-
-For team distribution, publish it through a plugin marketplace and `claude plugin install`. Validate before shipping:
-
-```bash
-claude plugin validate /path/to/will-i-become-a-billionaire --strict
-```
+**See `INSTALL.md` for full step-by-step instructions.** In short: unzip it, then either run `claude --plugin-dir <path>` for a one-session test, or `cp -r will-i-become-a-billionaire ~/.claude/skills/` and start a new session for permanent personal use (it loads as `will-i-become-a-billionaire@skills-dir`). Verify with `/plugin` or `claude plugin list`; start with `/project-intake`.
 
 ## Renaming
 To switch the name (e.g. to `am-i-right`): rename the plugin folder and set both the directory name and the `name` field in `.claude-plugin/plugin.json` to match. The skills reference `${CLAUDE_PLUGIN_ROOT}` and `${CLAUDE_PROJECT_DIR}`, not the literal name, so nothing else needs to change.

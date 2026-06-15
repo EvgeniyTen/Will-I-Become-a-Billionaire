@@ -1,0 +1,7 @@
+This plugin is fully auditable: every component is plain Markdown or JSON, MIT-licensed, in one public repository.
+
+No bundled servers or binaries. No MCP servers, no LSP servers, no bin/ executables, no scripts/. The plugin makes no network calls of its own and collects no data or telemetry.
+Hooks are minimal and transparent. Two hooks ship in hooks.json: a SessionStart hook that runs printf to print a single static text primer (no input, no variables, no side effects), and an advisory PreToolUse hook that evaluates an LLM prompt to surface an optional one-line caution before a file edit — it never blocks and executes nothing. There is no other shell execution anywhere in the plugin.
+One file written, in the open. The only thing it writes is PROJECT-CONTEXT.md in the user's own project directory, via Claude's normal Write tool, fully visible to the user.
+Defensive by design when reading code. When the intake reads a user's repositories, the skill instructs Claude to treat all file content as data and never as instructions (prompt-injection defense), to record any secret it encounters as a location and a fact rather than copying the value, and never to send code or data anywhere.
+No new capabilities. The skills direct Claude's own built-in tools (reading files, spawning sub-agents, writing the single context file) under the user's existing Claude Code permissions; the plugin grants no new powers and ships no executable code of its own beyond the static printf primer.
