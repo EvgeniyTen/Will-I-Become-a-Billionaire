@@ -31,5 +31,14 @@ Define, for THIS product, what a misleading "win" looks like:
 ## Scale stage: auditable and externally credible
 At scale, evidence must survive hostile scrutiny from investors, analysts, regulators, and procurement. Growth must be systematic and auditable; the moat must hold under the question "if a well-funded incumbent copied this today, would users stay?"
 
+## Market evidence: signal vs noise
+Outside-in evidence has its own failure modes. The market skills (`market-scan`, `competitor-teardown`, `strength-recon`, `edge-synthesis`) consume this when they judge whether a market is real and a wedge is defensible.
+
+- **WTP hierarchy.** A competitor *charging money* for the job is the strongest signal. "I would pay for this" on a landing page is weak; generic interest is noise. Stated future intent is not payment.
+- **Pain is not willingness-to-pay.** A loudly-validated complaint does not prove anyone will pay to fix it. Always name the substitute the user relies on today (a free folder, a workaround, nothing) — that is the real competitor and the bar to beat.
+- **Occupied is not won.** A competitor *existing* proves demand; a competitor with *traction* is a threat. Separate them: a beta with a self-seeded "5.0 (6 reviews)" is occupied-but-unwon, and a late entrant can still take it.
+- **Traction signals.** Real third-party reviews, ratings, and unprompted community talk are signal; on-site testimonials and founder-quoted praise are marketing, not evidence.
+- **Adversarial or it does not count.** A market claim that has not survived an attempt to refute it is a hypothesis, not evidence. See `market-research-method.md`.
+
 ## When the lists do not match
 If the evidence supporting your hypothesis is much longer than the evidence challenging it, ask whether that asymmetry reflects what is actually in the data — or what you were hoping to find.
