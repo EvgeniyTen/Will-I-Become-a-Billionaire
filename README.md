@@ -24,6 +24,14 @@ will-i-become-a-billionaire/
 │   ├── project-intake/           # FRONT DOOR: survey + code recon -> PROJECT-CONTEXT.md
 │   │   ├── SKILL.md
 │   │   └── references/recon-checklist.md
+│   ├── market-scan/              # OUTSIDE-IN: is there a real paid market, and who is in it?
+│   │   └── SKILL.md
+│   ├── competitor-teardown/      # deep teardown of closest rivals -> shared gaps = your openings
+│   │   └── SKILL.md
+│   ├── strength-recon/           # how proven players retain & defend; what transfers
+│   │   └── SKILL.md
+│   ├── edge-synthesis/           # capstone: your strengths vs the field -> wedge + go/kill
+│   │   └── SKILL.md
 │   ├── stage-diagnosis/          # which stage are you ACTUALLY in? (reads PROJECT-CONTEXT.md)
 │   │   ├── SKILL.md
 │   │   └── references/stage-signals.md
@@ -43,14 +51,15 @@ will-i-become-a-billionaire/
 │   └── executor.md
 ├── rules/                        # shared reference docs the skills read on demand
 │   ├── operating-principles.md
-│   └── evidence-standards.md
+│   ├── evidence-standards.md
+│   └── market-research-method.md  # shared engine for the four market skills
 ├── hooks/
 │   └── hooks.json
 └── INSTALL.md                    # full install instructions (read this to set it up)
 ```
 
 ### How the pieces work together
-`project-intake` (front door) surveys the founder and scans the code, writing `PROJECT-CONTEXT.md` -> `stage-diagnosis` reads it and fixes the true stage by comparing built-vs-proven -> `stage-gate` runs the sober review for that stage (reading `rules/`) and appends its verdict to `PROJECT-CONTEXT.md` -> genuinely uncertain calls escalate to `llm-council` -> `failure-mode-detector` watches for drift during the actual building.
+`project-intake` (front door) surveys the founder and scans the code, writing `PROJECT-CONTEXT.md` (the inside-out picture). Alongside it, the **outside-in market stage** — `market-scan` -> `competitor-teardown` + `strength-recon` -> `edge-synthesis` — fills the same file's `Market evidence` section with the competitive picture and a go/kill wedge verdict. -> `stage-diagnosis` reads it and fixes the true stage by comparing built-vs-proven -> `stage-gate` runs the sober review for that stage (reading `rules/`) and appends its verdict to `PROJECT-CONTEXT.md` -> genuinely uncertain calls escalate to `llm-council` -> `failure-mode-detector` watches for drift during the actual building.
 
 ### Project intake (the front door)
 The intake is deliberately low-friction. Its governing rule: **the human answers only simple, concrete questions; the plugin does all the hard analysis.** No "what do you really believe vs know" self-audits — people came for an assessment, not a philosophy exam.
@@ -61,6 +70,10 @@ The survey is six mostly single-choice questions (where is the product / repos /
 
 ### Skills (model-invoked, also callable via `/name`)
 - **project-intake** — the front door; run it first when onboarding a project or product.
+- **market-scan** — outside-in opener: is there a real paid market, and who is in it?
+- **competitor-teardown** — deep teardown of the closest rivals; their shared gaps are your openings.
+- **strength-recon** — how the proven players retain and defend, and what transfers to you.
+- **edge-synthesis** — capstone: your strengths vs the field -> defensible wedge + go/kill.
 - **stage-diagnosis** — outputs claimed stage vs evidence-supported stage and the gap.
 - **stage-gate** — returns **PASS / NOT YET / PIVOT** with the exact missing evidence and failure modes.
 - **failure-mode-detector** — fires proactively while you build, ship, or read early metrics; flags the specific anti-pattern with its antidote.

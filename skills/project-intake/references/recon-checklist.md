@@ -53,6 +53,13 @@ Architecture, key decisions, and the data flow across repos. Note half-built or 
 ## Evidence on record (what is PROVEN)
 From the survey: users / testers / steady / paying, retention, revenue. This is what is proven, as opposed to built.
 
+## Market evidence (outside-in)
+_Written by the market skills; absent until the market stage runs._
+- Market map — the field, WTP read, demand vs free substitute (market-scan).
+- Competitor teardowns — per-rival pricing/gate, traction, churn, shared weaknesses (competitor-teardown).
+- Strength recon — retention/moat mechanics of proven players, transferable vs content-specific (strength-recon).
+- Market verdict — defensible wedge + GO / KILL / REPOSITION + decisive unknown (edge-synthesis).
+
 ## Founder intent & goal
 From the survey: what "it worked" looks like in ~12 months (income / exit / big company / freedom / own-pain).
 
